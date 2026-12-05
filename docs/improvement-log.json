@@ -200,6 +200,26 @@
       "work_allowed": false,
       "payment_authorised": false,
       "next_gate": "Initialise Wiki, verify published page and continue existing independent first-use evidence work."
+    },
+    {
+      "id": "CI-BOUND-20261205",
+      "date": "2026-12-05",
+      "stage": "maintenance_prepared",
+      "problem": "The main regression matrix has no explicit job deadline, so an unexpected hang can consume the platform default timeout.",
+      "change": "Bound each existing regression job to 15 minutes while preserving all tests, fictional demonstrations, docket replay and the Python compatibility matrix.",
+      "validation": {
+        "runtime": "CPython 3.12.16 on Linux",
+        "tests_passed": 57,
+        "tests_failed": 0,
+        "tests_skipped": 0,
+        "workflow_yaml": "Parsed successfully; timeout scope reviewed",
+        "hosted_ci": "Requires inspection at the resulting commit",
+        "demonstration_cases": 6,
+        "docket_replay": "PASS; HUMAN_REVIEW_PENDING retained",
+        "schema_validation": "All six Draft 2020-12 schemas and their fictional examples passed"
+      },
+      "observed_outcome": "All 57 existing regression tests pass locally; the maintenance change bounds the job without suppressing failures.",
+      "next_gate": "Inspect exact-commit hosted checks; independent P02 human reconstruction and P03 operator/input gates remain open."
     }
   ]
 }
