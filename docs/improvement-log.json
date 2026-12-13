@@ -220,6 +220,26 @@
       },
       "observed_outcome": "All 57 existing regression tests pass locally; the maintenance change bounds the job without suppressing failures.",
       "next_gate": "Inspect exact-commit hosted checks; independent P02 human reconstruction and P03 operator/input gates remain open."
+    },
+    {
+      "id": "GEOCODE-MARGINS-20261213",
+      "date": "2026-12-13",
+      "stage": "fictional_exercise",
+      "problem": "The two percentage readings alone do not show how many correct records separate each reading from the threshold.",
+      "change": "Expose the integer margins for both denominators and the separate flag cap through an optional local tool. It abstains on missing, contested or conflicting evidence.",
+      "validation": {
+        "runtime": "CPython 3.12.16 on Linux",
+        "baseline_commit": "84d7e0d62c459a834dcdbffb292677363760ea6a",
+        "baseline_tests_passed": 57,
+        "demonstration_cases": 6,
+        "docket_replay": "PASS",
+        "separate_domain_tests_passed": 4,
+        "independent_human_review": "NOT_PERFORMED"
+      },
+      "observed_outcome": "The fictional sample falls eight correct records short with all records included and exceeds the minimum by eight when flagged records are excluded. An unspecified denominator remains UNKNOWN.",
+      "work_allowed": false,
+      "payment_authorised": false,
+      "next_gate": "Independent P02 reconstruction and P03 handling evidence remain outstanding."
     }
   ]
 }

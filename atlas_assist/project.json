@@ -1,0 +1,10 @@
+{
+  "project": "piepowder",
+  "sources": [
+    "README.md",
+    "docs/mathematics.md",
+    "docs/integration.md",
+    "docs/validation.md"
+  ],
+  "sample_query": "contested evidence"
+}
