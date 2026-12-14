@@ -240,6 +240,22 @@
       "work_allowed": false,
       "payment_authorised": false,
       "next_gate": "Independent P02 reconstruction and P03 handling evidence remain outstanding."
+    },
+    {
+      "id": "ASSIST-20261214",
+      "date": "2026-12-14",
+      "stage": "local_assistant",
+      "problem": "Search retained counts for unrelated terms. The input reader relied on interpreter limits for integer length and JSON nesting.",
+      "change": "Keep the statistics required by the query. Bound JSON input and validate session notifications.",
+      "validation": {
+        "runtime": "CPython 3.12.16 on Linux",
+        "assistant_tests_passed": 16,
+        "demo_and_two_queries": "Matched the previous runtime on the same files"
+      },
+      "observed_outcome": "Tied passages keep their source order. Subsequent searches see changed files.",
+      "work_allowed": false,
+      "payment_authorised": false,
+      "revenue_evidence": "NONE"
     }
   ]
 }
