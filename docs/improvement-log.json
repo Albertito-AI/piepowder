@@ -256,6 +256,20 @@
       "work_allowed": false,
       "payment_authorised": false,
       "revenue_evidence": "NONE"
+    },
+    {
+      "id": "LEARNING-20261215",
+      "date": "2026-12-15",
+      "stage": "documentation",
+      "problem": "A reader can mistake an unresolved denominator for a failed accuracy test.",
+      "change": "Add a fictional paper exercise in LEARNING.md on the two denominators and the first failing count.",
+      "validation": {
+        "method": "Recalculated the exact threshold for 983 records and compared the recorded cases with the teaching note."
+      },
+      "observed_outcome": "With 17 flags, 964 correct results pass the exclusion rule and 963 fail. No learner outcome was measured.",
+      "work_allowed": false,
+      "payment_authorised": false,
+      "revenue_evidence": "NONE"
     }
   ]
 }
