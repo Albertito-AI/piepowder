@@ -95,7 +95,8 @@ def validate_sample(document: dict) -> list[dict]:
     return findings
 
 
-def verify_evidence(case_dir: Path, manifest: dict) -> dict:
+def verify_evidence(case_dir: Path, manifest: dict, *, expected_case_id: str | None = None) -> dict:
+    """Validate the manifest and any required case binding before opening evidence."""
     findings: list[dict] = []
     items: list[dict] = []
     if not closed(manifest, {"schema_version", "case_id", "items"}, set(), "evidence", findings):
@@ -104,6 +105,8 @@ def verify_evidence(case_dir: Path, manifest: dict) -> dict:
         findings.append(issue("UNSUPPORTED_SCHEMA", "evidence.schema_version", "Expected piepowder.evidence/0.1.", "ERROR"))
     if not is_id(manifest.get("case_id")):
         findings.append(issue("INVALID_CASE_ID", "evidence.case_id", "A valid case identifier is required.", "ERROR"))
+    if expected_case_id is not None and manifest.get("case_id") != expected_case_id:
+        findings.append(issue("EVIDENCE_CASE_MISMATCH", "evidence.case_id", "The evidence manifest belongs to a different case.", "ERROR"))
     entries = manifest.get("items")
     if type(entries) is not list or len(entries) > MAX_ITEMS:
         findings.append(issue("INVALID_EVIDENCE_ITEMS", "evidence.items", "Evidence must be a bounded list of at most 32 items.", "ERROR"))

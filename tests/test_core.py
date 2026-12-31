@@ -10,10 +10,11 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from piepowder.analysis import analyse_case
 from piepowder.contracts import InputError, MAX_JSON_BYTES, compile_contract, parse_json
-from piepowder.evidence import portable_path, verify_evidence
+from piepowder.evidence import portable_path, read_case_bytes, verify_evidence
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -301,6 +302,25 @@ class CoreTests(unittest.TestCase):
                 target[field] = "foreign-record"
                 self.write("evidence.json", manifest)
                 self.assertEqual(analyse_case(self.case)["status"], "INVALID")
+
+    def test_case_binding_rejects_foreign_manifest_before_reading_files(self):
+        original = self.read("evidence.json")
+        for case_id in ("foreign-record", None):
+            with self.subTest(case_id=case_id):
+                manifest = copy.deepcopy(original)
+                manifest["case_id"] = case_id
+                self.write("evidence.json", manifest)
+                with patch("piepowder.evidence.read_case_bytes", wraps=read_case_bytes) as read:
+                    result = analyse_case(self.case)
+                read.assert_not_called()
+                self.assertEqual(result["status"], "INVALID")
+                self.assertEqual(result["evidence"]["status"], "INVALID")
+                self.assertEqual(result["evidence"]["items"], [])
+                self.assertIn("EVIDENCE_CASE_MISMATCH", self.codes(result))
+                self.assertIs(result["payment_authorised"], False)
+
+        self.write("evidence.json", original)
+        self.assertEqual(analyse_case(self.case)["status"], "CHECKS_COMPLETE")
 
     def test_sample_mapped_to_different_existing_duty_is_unknown(self):
         contract = self.read("contract.json")

@@ -183,11 +183,9 @@ def analyse_case(case_dir: Path) -> dict:
     mandates = check_mandates(contract, documents["mandates.json"])
     findings.extend(mandates["findings"])
     result["checks"].extend(mandates["checks"])
-    verified = verify_evidence(Path(case_dir), documents["evidence.json"])
+    verified = verify_evidence(Path(case_dir), documents["evidence.json"], expected_case_id=case["case_id"])
     result["evidence"] = verified
     findings.extend(verified["findings"])
-    if documents["evidence.json"].get("case_id") != case["case_id"]:
-        findings.append(issue("EVIDENCE_CASE_MISMATCH", "evidence.case_id", "The evidence manifest belongs to a different case.", "ERROR"))
     if verified["status"] == "INVALID":
         return _finish(result, findings)
     evidence_ids = {item["evidence_id"] for item in verified["items"]}
