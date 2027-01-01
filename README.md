@@ -10,6 +10,8 @@ The founding report proposes a broader agent judiciary. This first build tests
 its prevention-first idea through one narrow problem: two parties can agree on
 98% accuracy while disagreeing about which records count in the denominator.
 
+The [Piepowder white paper](wiki/Whitepaper.md) works through the same 1,000 records twice. Including or excluding 17 flagged records changes whether the supplier meets the 98% threshold.
+
 ## See it in action
 
 Feed the local reviewer a fictional contract, its acceptance rule and a sample
